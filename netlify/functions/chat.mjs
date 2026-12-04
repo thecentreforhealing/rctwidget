@@ -34,7 +34,9 @@ export default async (req) => {
 
   let lastError = "";
   for (const model of MODELS) {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
+    // Netlify's AI Gateway supplies ANTHROPIC_BASE_URL with its own key; otherwise go direct
+    const base = (process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com").replace(/\/$/, "");
+    const res = await fetch(base + "/v1/messages", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
