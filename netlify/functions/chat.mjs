@@ -7,6 +7,11 @@ const MODELS = [process.env.ANTHROPIC_MODEL, "claude-sonnet-5-5", "claude-sonnet
 const MAX_MESSAGES = 20;
 const MAX_CHARS = 12000;
 
+// Always call Anthropic directly with TCFH's own key (ANTHROPIC_API_KEY in Netlify).
+// We deliberately ignore ANTHROPIC_BASE_URL: Netlify's AI Gateway sets it and bills
+// usage to Netlify credits, which used up most of the team's monthly allowance.
+const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
+
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 
@@ -34,9 +39,7 @@ export default async (req) => {
 
   let lastError = "";
   for (const model of MODELS) {
-    // Netlify's AI Gateway supplies ANTHROPIC_BASE_URL with its own key; otherwise go direct
-    const base = (process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com").replace(/\/$/, "");
-    const res = await fetch(base + "/v1/messages", {
+    const res = await fetch(ANTHROPIC_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
