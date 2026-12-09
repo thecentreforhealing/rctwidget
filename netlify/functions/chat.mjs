@@ -3,7 +3,7 @@ import { SYSTEM_PROMPT } from "../../system-prompt.mjs";
 
 // Tried in order; if one is retired the next is used, so a model retirement
 // doesn't take the assistant down. Set ANTHROPIC_MODEL in Netlify to override.
-const MODELS = [process.env.ANTHROPIC_MODEL, "claude-sonnet-5-5", "claude-sonnet-4-5", "claude-haiku-4-5"].filter(Boolean);
+const MODELS = [process.env.ANTHROPIC_MODEL, "claude-sonnet-5-5", "claude-haiku-5-5"].filter(Boolean);
 const MAX_MESSAGES = 20;
 const MAX_CHARS = 12000;
 
